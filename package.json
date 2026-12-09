@@ -1,0 +1,19 @@
+{
+  "name": "VIN Decoder",
+  "version": "1.0.0",
+  "description": "Tool to decode VIN numbers and get vehicle equipment & specifications",
+  "main": "vin_decoder.py",
+  "scripts": {
+    "decode-vin": "python3 vin_decoder.py",
+    "test": "python3 vin_decoder.py"
+  },
+  "keywords": [
+    "VIN",
+    "vehicle",
+    "decoder",
+    "specifications",
+    "equipment"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

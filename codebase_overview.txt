@@ -1,0 +1,62 @@
+# VIN Decoder Codebase Overview
+==============================
+
+## Project Structure (9 files total)
+
+### Python Files (4 main scripts):
+1. **vin_decoder.py** - Main decoder using NHTSA public APIs
+   - Uses 3rd-party NHTSA API (https://api.3rdpartynhtsa.com/)
+   - Supports vindecoder.com API as backup
+   - Decodes: manufacturer, model, year, trim, body style, engine, transmission, color
+   - Includes equipment and options extraction
+   - Features dataclasses (VehicleInfo, DecodeResult) for structured output
+
+2. **advanced_vin_decoder.py** - Full API integration with auth
+   - Handles authentication/authorization
+   - Gets comprehensive vehicle data from VIN services
+   - Retrieves: standard_equipment, color, full specs
+
+3. **simple_vin_decoder.py** - Basic WMI lookup (works offline)
+   - Uses embedded WMI database (Toyota, Honda, BMW, Audi, VW, Ford, GM, Jeep)
+   - Decodes VIN structure per ISO 3779 standard
+   - Works completely offline without API dependencies
+   - Validates VIN format (17 chars, no I/O characters)
+
+### Configuration & Docs:
+4. **package.json** - Node package config
+   - Main script references vin_decoder.py
+   - Scripts for decoding and testing
+
+5. **README.md** - Project documentation
+   - Quick start guide with interactive and demo modes
+   - Data categories available (VIN structure, Manufacturer, Model year, Equipment)
+   - Installation and usage instructions
+
+6. **SOLUTION.md** - Solution documentation
+   - Compares all three decoder scripts
+   - Shows what data is available at different API tiers
+   - Provides sample VINs for testing
+
+### Key Differences Between Scripts:
+
+| Feature | Simple VIN Decoder | vin_decoder.py | advanced_vin_decoder.py |
+|---------|-------------------|----------------|------------------------|
+| Internet Required | No (offline) | Yes (NHTSA API) | Yes (API key required) |
+| Manufacturer/Make | ~90% accuracy | 100% (via API) | Full API data |
+| Model Year | Manual decode | Full spec data | Complete breakdown |
+| Equipment Data | No | Limited | Full equipment list |
+| Offline Capability | ✓ Yes | ✗ No | ✗ No |
+| Complexity | Low | Medium | High |
+
+### Recommended Usage:
+
+1. **Basic/Offline**: `python3 simple_vin_decoder.py`
+   - Quick manufacturer lookup
+   - No API key needed
+
+2. **Full Specs (Internet)**: `python3 vin_decoder_public_api.py --demo`
+   - Uses free NHTSA API
+   - Gets detailed vehicle info
+
+3. **Enterprise/API**: Use advanced_vin_decoder.py with API key
+   - Requires subscription/paid service

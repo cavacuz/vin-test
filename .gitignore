@@ -1,0 +1,19 @@
+# Python files with debug logs
+*.log
+*.pyc
+__pycache__/
+
+# IDE configuration
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment variables (optional)
+.env
+.env.local
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
