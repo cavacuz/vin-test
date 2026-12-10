@@ -1,8 +1,19 @@
 import sqlite3
 from datetime import datetime
 import json
+import os
 
-DB_PATH = '/home/cavacuz/orca/workspaces/vin-test/albacore/auto_ref.db'
+# Use platform-appropriate database path
+try:
+    # Try to detect Windows Python installation path
+    import winreg
+    key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r'Software\Python\PythonCore')
+    python_path = winreg.QueryValueEx(key, 'InstallPath')[0]
+    DB_PATH = os.path.join(python_path, 'auto_ref.db')
+except:
+    # Fall back to using module's directory for portable testing
+    DB_PATH = os.path.join(os.path.dirname(__file__), 'auto_ref.db')
+
 
 
 def init_database():
